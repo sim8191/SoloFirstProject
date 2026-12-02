@@ -6,13 +6,18 @@
 
     <!-- 1. 회원 포인트 차감 -->
     <!-- 포인트가 충분하고 탈퇴하지 않은 회원만 차감 -->
+    <!-- 차감할 포인트는 반드시 양수여야 함 -->
     <update id="updateDeductPointsIfEnough" parameterType="map">
+
         UPDATE MEMBER
         SET USER_POINT = USER_POINT - #{cost}
         WHERE USER_NO = #{userNo}
           AND USER_POINT >= #{cost}
           AND USER_DELETE_YN = 'N'
+          AND #{cost} > 0
+
     </update>
+
 
     <!-- 2. 채널 생성 -->
     <insert id="insertChannel" parameterType="map">
@@ -22,8 +27,10 @@
             keyProperty="channelNo"
             resultType="long"
             order="BEFORE">
+
             SELECT SEQ_CHANNEL_NO.NEXTVAL
             FROM DUAL
+
         </selectKey>
 
         INSERT INTO CHANNEL (
@@ -38,10 +45,13 @@
             #{channelName},
             #{channelDescription}
         )
+
     </insert>
+
 
     <!-- 3. 채널 생성자를 소유자로 등록 -->
     <insert id="insertChannelOwner" parameterType="map">
+
         INSERT INTO CHANNEL_MEMBER (
             CHANNEL_NO,
             USER_NO,
@@ -52,10 +62,14 @@
             #{userNo},
             'OWNER'
         )
+
     </insert>
 
+
     <!-- 4. 게시글 카테고리 등록 -->
+    <!-- DISPLAY_ORDER를 통해 카테고리 표시 순서 관리 -->
     <insert id="insertBoardCategory" parameterType="map">
+
         INSERT INTO CHANNEL_CATEGORY (
             CATEGORY_NO,
             CHANNEL_NO,
@@ -68,11 +82,14 @@
             #{categoryName},
             #{displayOrder}
         )
+
     </insert>
+
 
     <!-- 5. 포인트 사용 내역 저장 -->
     <!-- 차감 후 MEMBER 테이블의 실제 포인트 잔액 기록 -->
     <insert id="insertPointHistory" parameterType="map">
+
         INSERT INTO POINT_HISTORY (
             POINT_HIST_NO,
             USER_NO,
@@ -88,6 +105,7 @@
             #{pointType}
         FROM MEMBER
         WHERE USER_NO = #{userNo}
+
     </insert>
 
 </mapper>
