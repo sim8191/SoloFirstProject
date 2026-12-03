@@ -13,6 +13,7 @@ import com.coca.backend.domain.channel.dao.ChannelDao;
 import com.coca.backend.domain.channel.dto.BoardCategoryRequest;
 import com.coca.backend.domain.channel.dto.ChannelCreateRequest;
 import com.coca.backend.domain.channel.dto.ChannelCreateResponse;
+import com.coca.backend.domain.channel.dto.ChannelListResponse;
 import com.coca.backend.domain.member.dao.MemberDao;
 import com.coca.backend.domain.member.vo.Member;
 
@@ -218,4 +219,12 @@ public class ChannelServiceImpl implements ChannelService {
                 .userNo(userNo)
                 .build();
     }
+    
+    // 채널 목록 조회
+	@Override
+	@Transactional(readOnly = true)
+	public List<ChannelListResponse> selectChannelList() {
+
+		return channelDao.selectChannelList();
+	}
 }

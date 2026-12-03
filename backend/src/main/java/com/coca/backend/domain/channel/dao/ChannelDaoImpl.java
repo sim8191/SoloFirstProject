@@ -2,10 +2,13 @@
 package com.coca.backend.domain.channel.dao;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Repository;
+
+import com.coca.backend.domain.channel.dto.ChannelListResponse;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -106,4 +109,10 @@ public class ChannelDaoImpl implements ChannelDao {
 
         session.insert("channel.insertPointHistory", params);
     }
+
+	@Override
+	public List<ChannelListResponse> selectChannelList() {
+		// TODO Auto-generated method stub
+		return session.selectList("channel.selectChannelList");
+	}
 }
