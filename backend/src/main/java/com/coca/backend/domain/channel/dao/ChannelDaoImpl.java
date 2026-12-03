@@ -8,6 +8,8 @@ import java.util.Map;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.stereotype.Repository;
 
+import com.coca.backend.domain.channel.dto.ChannelCategoryResponse;
+import com.coca.backend.domain.channel.dto.ChannelDetailResponse;
 import com.coca.backend.domain.channel.dto.ChannelListResponse;
 
 import lombok.RequiredArgsConstructor;
@@ -114,5 +116,15 @@ public class ChannelDaoImpl implements ChannelDao {
 	public List<ChannelListResponse> selectChannelList() {
 		// TODO Auto-generated method stub
 		return session.selectList("channel.selectChannelList");
+	}
+
+	@Override
+	public ChannelDetailResponse selectChannelByChannelNo(Long channelNo) {
+	    return session.selectOne("channel.selectChannelByChannelNo", channelNo);
+	}
+
+	@Override
+	public List<ChannelCategoryResponse> selectChannelCategoriesByChannelNo(Long channelNo) {
+	    return session.selectList("channel.selectChannelCategoriesByChannelNo", channelNo);
 	}
 }

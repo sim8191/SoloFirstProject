@@ -2,6 +2,8 @@ package com.coca.backend.domain.channel.dao;
 
 import java.util.List;
 
+import com.coca.backend.domain.channel.dto.ChannelCategoryResponse;
+import com.coca.backend.domain.channel.dto.ChannelDetailResponse;
 import com.coca.backend.domain.channel.dto.ChannelListResponse;
 
 public interface ChannelDao {
@@ -17,6 +19,10 @@ public interface ChannelDao {
 	void insertPointHistory(Long userNo, long l, String string);
 
 	List<ChannelListResponse> selectChannelList();
+
+	ChannelDetailResponse selectChannelByChannelNo(Long channelNo);
+
+	List<ChannelCategoryResponse> selectChannelCategoriesByChannelNo(Long channelNo);
 
 
 }

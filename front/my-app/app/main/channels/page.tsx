@@ -234,6 +234,9 @@ export default function ChannelsPage() {
                 <article
                   key={channel.channelNo}
                   className={styles.channelCard}
+                  onClick={() =>
+                    router.push(`/main/channels/${channel.channelNo}`)
+                  }
                 >
                   <div className={styles.channelThumbnail}>
                     {channel.thumbnail ? (
