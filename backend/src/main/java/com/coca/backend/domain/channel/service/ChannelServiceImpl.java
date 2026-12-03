@@ -6,13 +6,17 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.coca.backend.domain.channel.dao.ChannelDao;
 import com.coca.backend.domain.channel.dto.BoardCategoryRequest;
+import com.coca.backend.domain.channel.dto.ChannelCategoryResponse;
 import com.coca.backend.domain.channel.dto.ChannelCreateRequest;
 import com.coca.backend.domain.channel.dto.ChannelCreateResponse;
+import com.coca.backend.domain.channel.dto.ChannelDetailResponse;
 import com.coca.backend.domain.channel.dto.ChannelListResponse;
 import com.coca.backend.domain.member.dao.MemberDao;
 import com.coca.backend.domain.member.vo.Member;
@@ -226,5 +230,33 @@ public class ChannelServiceImpl implements ChannelService {
 	public List<ChannelListResponse> selectChannelList() {
 
 		return channelDao.selectChannelList();
+	}
+	
+	// 첸 상세 조회
+	@Override
+	@Transactional(readOnly = true)
+	public ChannelDetailResponse selectChannelDetail(Long channelNo) {
+
+	    // 1. 채널 번호로 기본정보 조회
+	    ChannelDetailResponse channelDetail =
+	            channelDao.selectChannelByChannelNo(channelNo);
+
+	    // 2. 채널이 존재하지 않으면 404 반환
+	    if (channelDetail == null) {
+	        throw new ResponseStatusException(
+	                HttpStatus.NOT_FOUND,
+	                "존재하지 않는 채널입니다."
+	        );
+	    }
+
+	    // 3. 해당 채널의 카테고리 목록 조회
+	    List<ChannelCategoryResponse> categories =
+	            channelDao.selectChannelCategoriesByChannelNo(channelNo);
+
+	    // 4. 채널 상세정보에 카테고리 목록 설정
+	    channelDetail.setCategories(categories);
+
+	    // 5. Controller에 결과 반환
+	    return channelDetail;
 	}
 }

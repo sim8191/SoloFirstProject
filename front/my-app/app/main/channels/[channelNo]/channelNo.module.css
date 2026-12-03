@@ -1,0 +1,466 @@
+
+/* 채널 상세 페이지 전체 영역 */
+.page {
+  min-height: 100vh;
+  background: var(--bg-body);
+  color: var(--text-main);
+  padding: 32px 20px 80px;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* 전체 채널로 돌아가기 */
+.backButton {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px 0;
+  margin-bottom: 20px;
+}
+
+.backButton:hover {
+  color: var(--primary-accent);
+}
+
+/* 채널 기본 정보 카드 */
+.channelHeader {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+/* 채널 배너 */
+.banner {
+  height: 190px;
+  background: linear-gradient(
+    120deg,
+    #1e3a8a,
+    #3b82f6,
+    #7c3aed
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner span {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 8px;
+}
+
+/* 채널 프로필 영역 */
+.channelProfile {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 28px;
+}
+
+/* 채널 썸네일 */
+.thumbnail {
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-sub);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.thumbnail span {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--primary-accent);
+}
+
+.thumbnailImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 채널 이름, 통계, 소개 */
+.channelInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.channelInfo h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.channelStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.channelInfo p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 구독 버튼 */
+.channelActions {
+  flex-shrink: 0;
+}
+
+.subscribeButton {
+  background: var(--primary-accent);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.subscribeButton:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.subscribeButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 게시글 영역 카드 */
+.boardSection {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* 카테고리 메뉴 */
+.categoryBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+.categoryButton,
+.categoryActive {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 18px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.categoryButton:hover {
+  color: var(--text-main);
+}
+
+.categoryActive {
+  color: var(--primary-accent);
+  border-bottom-color: var(--primary-accent);
+}
+
+/* 게시글 목록 상단 */
+.boardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 28px 16px;
+}
+
+.boardHeader h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.boardHeader p {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* 글쓰기 버튼 */
+.writeButton {
+  background: var(--primary-accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.writeButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 게시글 검색 및 정렬 */
+.boardToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 0 28px 20px;
+}
+
+.searchInput {
+  width: 100%;
+  max-width: 360px;
+  background: var(--bg-body);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 14px;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted);
+}
+
+.searchInput:focus {
+  border-color: var(--primary-accent);
+}
+
+.sortGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sortButton,
+.sortActive {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sortActive {
+  background: var(--bg-sub);
+  color: var(--primary-accent);
+  border-color: var(--primary-accent);
+  font-weight: 700;
+}
+
+.sortButton:hover {
+  color: var(--text-main);
+}
+
+/* 게시글 목록 */
+.postList {
+  border-top: 1px solid var(--border-color);
+}
+
+.postItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.postItem:last-child {
+  border-bottom: none;
+}
+
+.postItem:hover {
+  background: var(--bg-sub);
+}
+
+.postMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.postTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.postTitleRow h3 {
+  font-size: 15px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.noticeBadge {
+  padding: 4px 7px;
+  border-radius: 5px;
+  color: var(--primary-accent);
+  background: var(--bg-sub);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.commentCount {
+  font-size: 12px;
+  color: var(--primary-accent);
+  font-weight: 700;
+}
+
+.postMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.postStats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 게시글 없음 */
+.emptyState {
+  text-align: center;
+  padding: 70px 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.emptyIcon {
+  font-size: 38px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.emptyState h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.emptyState p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* 개발 중 임시 데이터 안내 */
+.previewNotice {
+  padding: 14px 28px;
+  color: var(--text-muted);
+  background: var(--bg-sub);
+  border-top: 1px solid var(--border-color);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* 모바일 대응 */
+@media (max-width: 768px) {
+  .page {
+    padding: 18px 12px 48px;
+  }
+
+  .banner {
+    height: 140px;
+  }
+
+  .channelProfile {
+    padding: 20px;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .thumbnail {
+    width: 68px;
+    height: 68px;
+    border-radius: 13px;
+  }
+
+  .thumbnail span {
+    font-size: 28px;
+  }
+
+  .channelInfo h1 {
+    font-size: 21px;
+  }
+
+  .channelActions {
+    width: 100%;
+  }
+
+  .subscribeButton {
+    width: 100%;
+  }
+
+  .categoryBar {
+    padding: 0 12px;
+  }
+
+  .categoryButton,
+  .categoryActive {
+    padding: 15px 12px;
+    font-size: 13px;
+  }
+
+  .boardHeader {
+    padding: 22px 18px 14px;
+  }
+
+  .boardToolbar {
+    padding: 0 18px 18px;
+    flex-wrap: wrap;
+  }
+
+  .searchInput {
+    max-width: none;
+  }
+
+  .postItem {
+    padding: 18px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .postStats {
+    gap: 12px;
+  }
+
+  .previewNotice {
+    padding: 14px 18px;
+  }
+}
