@@ -1,5 +1,9 @@
 package com.coca.backend.domain.channel.dao;
 
+import java.util.List;
+
+import com.coca.backend.domain.channel.dto.ChannelListResponse;
+
 public interface ChannelDao {
 
 	int updateDeductPointsIfEnough(Long userNo, long channelCreateCost);
@@ -11,6 +15,8 @@ public interface ChannelDao {
 	void insertBoardCategory(Long channelNo, String trim, int i);
 
 	void insertPointHistory(Long userNo, long l, String string);
+
+	List<ChannelListResponse> selectChannelList();
 
 
 }

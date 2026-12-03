@@ -16,9 +16,6 @@ interface Channel {
   createdAt: string;
 }
 
-// 채널 목록 API 연결 전 빈 데이터
-const CHANNELS: Channel[] = [];
-
 // 전체 채널 목록 페이지
 export default function ChannelsPage() {
   // 채널 검색어
@@ -33,43 +30,80 @@ export default function ChannelsPage() {
   // 로그인 여부 (null: 확인 중)
   const [isLoggedIn, setIsLoggedIn] = useState<boolean | null>(null);
 
-  // 페이지 진입 시 로그인 상태 확인
-  useEffect(() => {
-    const controller = new AbortController();
+  // DB에서 조회한 채널 목록
+  const [channels, setChannels] = useState<Channel[]>([]);
 
-    // 현재 로그인 회원 조회
+  // 채널 목록 로딩 상태
+  const [isLoading, setIsLoading] = useState(true);
+
+  // 채널 목록 조회 오류
+  const [channelError, setChannelError] = useState<string | null>(null);
+
+  // 페이지 접속 시 로그인 상태 확인
+  useEffect(() => {
     const checkLogin = async () => {
       try {
         const response = await fetch(
-          "http://localhost:8081/api/member/me",
+          `${process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8081"}/api/member/me`,
           {
             method: "GET",
             credentials: "include",
-            cache: "no-store",
-            signal: controller.signal,
           }
         );
 
-        if (!controller.signal.aborted) {
-          setIsLoggedIn(response.ok);
-        }
-      } catch {
-        if (!controller.signal.aborted) {
-          setIsLoggedIn(false);
-        }
+        // 회원 정보 조회 성공 시 로그인 상태로 처리
+        setIsLoggedIn(response.ok);
+      } catch (error) {
+        console.error("로그인 상태 확인 실패:", error);
+        setIsLoggedIn(false);
       }
     };
 
-    void checkLogin();
+    checkLogin();
+  }, []);
 
-    return () => controller.abort();
+  // 페이지에 처음 접속했을 때 채널 목록 조회
+  useEffect(() => {
+    const selectChannelList = async () => {
+      try {
+        setIsLoading(true);
+        setChannelError(null);
+
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8081"}/api/channels`,
+          {
+            method: "GET",
+            credentials: "include",
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("채널 목록을 불러오지 못했습니다.");
+        }
+
+        const channelList: Channel[] = await response.json();
+
+        // 조회한 채널 목록 저장
+        setChannels(channelList);
+
+      } catch (error) {
+        console.error("채널 목록 조회 실패:", error);
+
+        setChannelError("채널 목록을 불러오는 중 오류가 발생했습니다.");
+
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    selectChannelList();
   }, []);
 
   // 검색어와 정렬 기준을 적용한 목록
   const filteredChannels = useMemo(() => {
     const keyword = search.trim().toLowerCase();
 
-    return CHANNELS.filter((channel) => {
+    return channels.filter((channel) => {
       return (
         channel.channelName.toLowerCase().includes(keyword) ||
         channel.description.toLowerCase().includes(keyword)
@@ -84,7 +118,7 @@ export default function ChannelsPage() {
         new Date(a.createdAt).getTime()
       );
     });
-  }, [search, sort]);
+  }, [channels, search, sort]);
 
   return (
     <main className={styles.page}>
@@ -168,7 +202,16 @@ export default function ChannelsPage() {
           </div>
 
           {/* 채널이 없거나 검색 결과가 없는 경우 */}
-          {filteredChannels.length === 0 ? (
+          {/* 채널 목록 로딩, 오류 및 데이터 표시 */}
+          {isLoading ? (
+            <div className={styles.emptyState}>
+              <p>채널 목록을 불러오는 중입니다...</p>
+            </div>
+          ) : channelError ? (
+            <div className={styles.emptyState}>
+              <p>{channelError}</p>
+            </div>
+          ) : filteredChannels.length === 0 ? (
             <div className={styles.emptyState}>
               <div className={styles.emptyIcon}>▤</div>
 

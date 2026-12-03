@@ -1,8 +1,11 @@
 package com.coca.backend.domain.channel.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -10,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.coca.backend.domain.channel.dto.ChannelCreateRequest;
 import com.coca.backend.domain.channel.dto.ChannelCreateResponse;
+import com.coca.backend.domain.channel.dto.ChannelListResponse;
 import com.coca.backend.domain.channel.service.ChannelService;
 
 import lombok.RequiredArgsConstructor;
@@ -38,5 +42,17 @@ public class ChannelController {
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
+	
+	// 이건 별로 중요 하지 않으니 get으로 하고... 뭐 어쩌라고
+	@GetMapping
+	public ResponseEntity<List<ChannelListResponse>> selectChannelList() {
+
+	    // Service에서 채널 목록 조회
+	    List<ChannelListResponse> channelList =
+	            channelService.selectChannelList();
+
+	    // 조회한 채널 목록 반환 (HTTP 200 OK)
+	    return ResponseEntity.ok(channelList);
+	}
 	
 }

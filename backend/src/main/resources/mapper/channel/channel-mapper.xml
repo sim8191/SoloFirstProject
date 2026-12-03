@@ -107,5 +107,23 @@
         WHERE USER_NO = #{userNo}
 
     </insert>
+    
+    <select id="selectChannelList"
+        resultType="com.coca.backend.domain.channel.dto.ChannelListResponse">
+	    SELECT
+	        C.CHANNEL_NO AS "channelNo",
+	        C.CHANNEL_NAME AS "channelName",
+	        C.DESCRIPTION AS "description",
+	        C.THUMBNAIL AS "thumbnail",
+	        C.CREATED_AT AS "createdAt",
+	        (
+	            SELECT COUNT(*)
+	            FROM CHANNEL_SUBSCRIBE S
+	            WHERE S.CHANNEL_NO = C.CHANNEL_NO
+	        ) AS "subscriberCount"
+	    FROM CHANNEL C
+	    WHERE C.STATUS = 'Y'
+	    ORDER BY C.CREATED_AT DESC, C.CHANNEL_NO DESC
+	</select>
 
 </mapper>
