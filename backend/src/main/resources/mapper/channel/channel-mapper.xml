@@ -125,5 +125,35 @@
 	    WHERE C.STATUS = 'Y'
 	    ORDER BY C.CREATED_AT DESC, C.CHANNEL_NO DESC
 	</select>
-
+	
+	<!-- 채널 번호로 상세정보 조회 -->
+	<select id="selectChannelByChannelNo"
+	        parameterType="long"
+	        resultType="com.coca.backend.domain.channel.dto.ChannelDetailResponse">
+	
+	    SELECT
+	        CHANNEL_NO AS "channelNo",
+	        CHANNEL_NAME AS "channelName",
+	        DESCRIPTION AS "description",
+	        THUMBNAIL AS "thumbnail",
+	        CREATED_AT AS "createdAt"
+	    FROM CHANNEL
+	    WHERE CHANNEL_NO = #{channelNo}
+	      AND STATUS = 'Y'
+	</select>
+	
+	<!-- 채널 번호로 카테고리 목록 조회 -->
+	<select id="selectChannelCategoriesByChannelNo"
+	        parameterType="long"
+	        resultType="com.coca.backend.domain.channel.dto.ChannelCategoryResponse">
+	    SELECT
+	        CATEGORY_NO AS "categoryNo",
+	        CATEGORY_NAME AS "categoryName",
+	        IS_ADMIN_ONLY AS "isAdminOnly",
+	        DISPLAY_ORDER AS "displayOrder"
+	    FROM CHANNEL_CATEGORY
+	    WHERE CHANNEL_NO = #{channelNo}
+	    ORDER BY DISPLAY_ORDER , CATEGORY_NO
+	</select>
+	
 </mapper>
